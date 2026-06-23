@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | MAHIN SPORT ARENA</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Cart Specific Styles (Would go in assets/css/layouts/cart.css) */
+        .cart-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .cart-header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .cart-header h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        /* Cart Items List */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-category {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pure CSS Custom Input Styling */
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .item-quantity label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .item-quantity input[type="number"] {
+            width: 60px;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: right;
+        }
+
+        .item-remove {
+            color: #ff0000;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            margin-top: 0.5rem;
+        }
+
+        /* Order Summary Panel */
+        .order-summary {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--text-dark);
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .btn-checkout {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 4px;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background-color: #e03e00;
+        }
+
+        /* Pure HTML/CSS Accordion for Promo Code */
+        .promo-accordion {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .promo-accordion summary {
+            padding: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--light-bg);
+            list-style: none; /* Hides default arrow in some browsers */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .promo-accordion summary::-webkit-details-marker {
+            display: none; /* Hides default arrow in WebKit */
+        }
+
+        .promo-accordion summary::after {
+            content: '\f0d7'; /* FontAwesome down arrow */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .promo-accordion[open] summary::after {
+            content: '\f0d8'; /* FontAwesome up arrow */
+        }
+
+        .promo-content {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .promo-content input {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .promo-content button {
+            background-color: var(--text-dark);
+            color: #fff;
+            border: none;
+            padding: 0 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+            .item-price {
+                text-align: left;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cart-container">
+        <div class="cart-items-section">
+            <div class="cart-header">
+                <h1>Shopping Cart (2 Items)</h1>
+            </div>
+
+            <div class="cart-item">
+                <div class="item-image"></div>
+                <div class="item-details">
+                    <h3>AeroBoost Pro Running Shoes</h3>
+                    <p class="item-category">Size: 10 US | Color: Neon Orange</p>
+                    <div class="item-quantity">
+                        <label for="qty1">Qty:</label>
+                        <input type="number" id="qty1" name="qty1" value="1" min="1" max="10">
+                    </div>
+                    <button class="item-remove"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+                <div class="item-price">$159.99</div>
+            </div>
+
+            <div class="cart-item">
+                <div class="item-image" style="background-color: #ccc;"></div>
+                <div class="item-details">
+                    <h3>Pro-Fit Compression Tights</h3>
+                    <p class="item-category">Size: Medium | Color: Black</p>
+                    <div class="item-quantity">
+                        <label for="qty2">Qty:</label>
+                        <input type="number" id="qty2" name="qty2" value="2" min="1" max="10">
+                    </div>
+                    <button class="item-remove"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+                <div class="item-price">$70.00</div>
+            </div>
+        </div>
+
+        <aside class="order-summary">
+            <h2>Order Summary</h2>
+            
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>$229.99</span>
+            </div>
+            <div class="summary-row">
+                <span>Estimated Shipping</span>
+                <span>$10.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax</span>
+                <span>Calculated at checkout</span>
+            </div>
+
+            <details class="promo-accordion">
+                <summary>Have a promo code?</summary>
+                <div class="promo-content">
+                    <input type="text" placeholder="Enter code">
+                    <button type="button">Apply</button>
+                </div>
+            </details>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>$239.99</span>
+            </div>
+
+            <a href="checkout.html" class="btn-checkout">Proceed to Checkout</a>
+        </aside>
+    </main>
+
+    </body>
+</html>
